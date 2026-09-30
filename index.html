@@ -59,6 +59,10 @@ h2.sec:first-child{margin-top:4px}
 .diagram{background:#f7fafc;border-radius:12px;padding:10px;text-align:center;margin:4px 0 12px}
 .diagram img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto}
 .diagram .cap{color:#334155;font-size:11.5px;font-weight:700;margin-top:6px}
+/* 그림 (links/fig.js · figs.js) — 시험 회로도 사진 아래에 덧붙이는 설명 그림 */
+.figslot{margin-top:12px}
+.figslot .fh{font-size:12px;font-weight:800;color:var(--sub);margin:0 2px 6px}
+.figslot figcaption{color:var(--sub)}
 
 .def{background:var(--panel2);border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;
   padding:11px 13px;font-size:13.5px;line-height:1.75;color:#d6e2ff;margin-top:10px}
@@ -210,13 +214,23 @@ svg.cyc{display:block;width:100%;height:auto}
   <p class="hint">푸시버튼·릴레이·타이머로 만든 기본 회로입니다. 그림은 실제 시험에 나오는 회로도예요. 이름과 동작을 짝지어 기억하세요.</p>
 
   <div class="card">
+    <div class="tagrow"><span class="tag cy">먼저</span><span class="tag">a접점 · b접점 · 릴레이</span></div>
+    <h3>회로도를 읽기 전에 — 접점과 릴레이</h3>
+    <div class="def">누르면 붙는 것이 <b>a접점</b>, 누르면 떨어지는 것이 <b>b접점</b>입니다.
+      릴레이(Ry)는 코일에 전류가 흐르면(<b>여자</b>) 자기 접점을 대신 움직여 줍니다.</div>
+    <div class="figslot"><div class="fh">🖼️ a접점 · b접점 · 누르면 크게</div><div data-fig="contact"></div></div>
+    <div class="figslot"><div class="fh">🖼️ 릴레이 — 여자와 소자 · 누르면 크게</div><div data-fig="relay"></div></div>
+  </div>
+
+  <div class="card">
     <div class="tagrow"><span class="tag cy">자기유지</span><span class="tag">Ry-a</span></div>
     <h3>자기 유지 회로</h3>
     <div class="diagram"><img src="img/ckt-3.png" alt="자기유지 회로도"><div class="cap">자기 유지 회로도</div></div>
     <div class="def">푸시버튼처럼 <b>순간 동작</b>으로 만들어진 입력 신호가 전자접촉기에 가해지면,
       입력 신호가 <b>제거되어도 동작을 계속 지켜주는</b> 회로.</div>
-    <div class="kv"><span class="k">자기유지접점</span><span class="v"><b style="color:var(--amber)">Ry-a</b> (릴레이 a접점) — PB1과 병렬로 붙어 스스로 전류를 유지</div>
+    <div class="kv"><span class="k">자기유지접점</span><span class="v"><b style="color:var(--amber)">Ry-a</b> (릴레이 a접점) — PB1과 병렬로 붙어 스스로 전류를 유지</span>
       <span class="k">기동 / 정지</span><span class="v">PB1 = 기동(ON), PB2 = 정지(OFF)</span></div>
+    <div class="figslot"><div class="fh">🖼️ 손을 뗀 뒤 전류가 흐르는 길 · 누르면 크게</div><div data-fig="hold"></div></div>
   </div>
 
   <div class="card">
@@ -229,6 +243,7 @@ svg.cyc{display:block;width:100%;height:auto}
       <span class="k">PB1 누르면</span><span class="v">Ry1 · <b style="color:var(--red)">RL</b> 동작 (Ry1-b가 Ry2 회로를 차단)</span>
       <span class="k">PB2 누르면</span><span class="v">Ry2 · <b style="color:var(--green)">GL</b> 동작 (Ry2-b가 Ry1 회로를 차단)</span>
       <span class="k">막는 접점</span><span class="v">상대 릴레이의 <b style="color:var(--amber)">b접점(Ry1-b, Ry2-b)</b></span></div>
+    <div class="figslot"><div class="fh">🖼️ PB1 을 먼저 눌렀을 때 · 누르면 크게</div><div data-fig="interlock"></div></div>
   </div>
 
   <div class="card">
@@ -249,6 +264,7 @@ svg.cyc{display:block;width:100%;height:auto}
       타이머의 <b>시간 설정 후에 정지</b>(복귀)한다.</div>
     <div class="def" style="border-color:var(--amber);margin-top:8px">
       💡 <b style="color:var(--amber)">헷갈리지 마세요</b> — 지연동작 = <b>늦게 켜짐</b>, 일정시간동작 = <b>동시에 켜지고 늦게 꺼짐</b>.</div>
+    <div class="figslot"><div class="fh">🖼️ 두 회로를 타임차트로 나란히 · 누르면 크게</div><div data-fig="timeChart"></div></div>
   </div>
 
   <h2 class="sec">② 표준 냉동 시스템 계통도</h2>
@@ -291,6 +307,8 @@ svg.cyc{display:block;width:100%;height:auto}
       <span class="k">EFM</span><span class="v">증발기 팬 모터의 출력 단자</span>
       <span class="k">S.V</span><span class="v">냉동 실험 장치 주배관용 전자밸브 출력 단자</span>
     </div>
+    <div class="figslot"><div class="fh">🖼️ 계통도 속 부속기기의 순서 · 누르면 크게</div><div data-fig="parts"></div></div>
+    <div class="figslot"><div class="fh">🖼️ 출력 단자가 돌리는 것 · 누르면 크게</div><div data-fig="term"></div></div>
   </div>
 
   <h2 class="sec">③ 안전</h2>
@@ -302,6 +320,7 @@ svg.cyc{display:block;width:100%;height:auto}
       <span class="k">가스 안전수칙</span><span class="v">비눗물로 누출 확인 · 이상 시 전문가 · 점화 확인 · 사용 전 냄새·환기 · <b>사용 후 밸브 잠금</b></span>
       <span class="k">안전장치 취급</span><span class="v">작업 전 점검 · 결함 항상 점검 · 불량 시 즉시 수정 · 주의/통제사항 준수 <br><span style="color:var(--sub)">(※ 부득이해도 <b style="color:var(--red)">임의 제거 금지</b>)</span></span>
     </div>
+    <div class="figslot"><div class="fh">🖼️ 접지 — 누전 전류가 가는 길 · 누르면 크게</div><div data-fig="ground"></div></div>
   </div>
 
   <p class="hint" style="text-align:center;margin-top:18px">준비됐나요? 위 <b>🎮 게임</b>으로 재미있게 익히고 <b>📝 점검</b>으로 확인해요.</p>
@@ -926,6 +945,10 @@ function gradeTest(){
 </script>
 <!-- 수업 슬라이드 : 원고(lesson.js) + 화면(links/board-pro.js 공용 뷰어).
      뷰어 사본은 두지 않는다 — 고칠 일이 생기면 links 저장소에서 고친다. -->
+<!-- 그림 — fig.js(공용)·figs.js(이 저장소). 배우기 카드와 슬라이드가 같은 그림을 쓴다 -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="figs.js"></script>
+<script>if(window.FIG) FIG.mount(document.getElementById('learn'));</script>
 <script src="lesson.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>
@@ -936,7 +959,7 @@ function openSlides(){
   if(!window.BoardPro || !(window.LESSON||[]).length){
     alert('수업 슬라이드를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.'); return;
   }
-  var ALL=window.LESSON, FIG=window.FIGS||{};
+  var ALL=window.LESSON, SF=window.SLIDEFIG||{};
   var units=[]; ALL.forEach(function(s){ if(units.indexOf(s.u)<0) units.push(s.u); });
   var menu=units.map(function(u){
     var list=ALL.filter(function(s){return s.u===u;});
@@ -954,7 +977,7 @@ function openSlides(){
     sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
         '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
     menu: menu,
-    fig: function(s){ return (s.fig && FIG[s.fig]) ? FIG[s.fig]() : ''; }
+    fig: function(s){ return (s.fig && SF[s.fig]) ? SF[s.fig]() : ''; }
   });
 }
 </script>

@@ -18,106 +18,18 @@
 
 /* ── 그림 ──────────────────────────────────────────────
    회로도 · 계통도 사진은 슬라이드에서 img: 로 바로 부른다(도구가 이미 가진 파일).
-   여기 SVG 는 배우기의 냉동 사이클 그림(.cyc 스타일 공용)과,
-   교실에서 설명할 때만 필요한 접점 기호 · 타임차트 · 출력 단자 세 장이다. */
-var FIGS = {
-
-  /* 배우기·게임이 쓰는 냉동 사이클 그림과 같은 배치. 화살표 마커 id 만 분리했다. */
-  cyc: function () {
-    return '<svg class="cyc" viewBox="0 0 520 300" role="img" aria-label="냉동 사이클 순환도">'
-     + '<defs><marker id="arw3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">'
-     + '<path d="M0,0 L7,3 L0,6 Z" fill="#22d3ee"/></marker></defs>'
-     + '<path class="flow" style="marker-end:url(#arw3)" d="M120,222 L120,90"/>'
-     + '<path class="flow" style="marker-end:url(#arw3)" d="M170,66 L330,66"/>'
-     + '<path class="flow" style="marker-end:url(#arw3)" d="M400,90 L400,222"/>'
-     + '<path class="flow" style="marker-end:url(#arw3)" d="M350,246 L190,246"/>'
-     + '<text class="flowlab" x="70" y="150">고압가스</text>'
-     + '<text class="flowlab" x="250" y="54">고압액</text>'
-     + '<text class="flowlab" x="452" y="150">저압액</text>'
-     + '<text class="flowlab" x="270" y="266">저압가스</text>'
-     + '<g class="part"><rect class="pbody" x="70" y="222" width="100" height="52" rx="10"/>'
-     + '<text class="plabel" x="120" y="244">압축기</text><text class="pcode" x="120" y="262">COMP</text></g>'
-     + '<g class="part"><rect class="pbody" x="70" y="40" width="100" height="52" rx="10"/>'
-     + '<text class="plabel" x="120" y="62">응축기</text><text class="pcode" x="120" y="80">CFM</text></g>'
-     + '<g class="part"><rect class="pbody" x="350" y="40" width="100" height="52" rx="10"/>'
-     + '<text class="plabel" x="400" y="68">팽창밸브</text></g>'
-     + '<g class="part"><rect class="pbody" x="350" y="222" width="100" height="52" rx="10"/>'
-     + '<text class="plabel" x="400" y="244">증발기</text><text class="pcode" x="400" y="262">EFM</text></g>'
-     + '<g class="part"><rect class="pbody" x="230" y="40" width="60" height="52" rx="10"/>'
-     + '<text class="plabel" x="260" y="62" style="font-size:11px">전자</text><text class="pcode" x="260" y="80">S.V</text></g>'
-     + '</svg>';
-  },
-
-  /* a접점 · b접점 — 누르기 전과 누른 뒤 (두 칸으로 나누어 나란히 본다) */
-  contact: function () {
-    function sym(cx, y, closed) {
-      var g = '<line x1="' + (cx - 80) + '" y1="' + y + '" x2="' + (cx - 30) + '" y2="' + y + '"/>'
-            + '<line x1="' + (cx + 30) + '" y1="' + y + '" x2="' + (cx + 80) + '" y2="' + y + '"/>';
-      g += closed ? '<line x1="' + (cx - 30) + '" y1="' + y + '" x2="' + (cx + 30) + '" y2="' + y + '"/>'
-                  : '<line x1="' + (cx - 30) + '" y1="' + y + '" x2="' + (cx + 26) + '" y2="' + (y - 26) + '"/>';
-      return g;
-    }
-    function dots(cx, y) {
-      return '<circle cx="' + (cx - 30) + '" cy="' + y + '" r="4"/><circle cx="' + (cx + 30) + '" cy="' + y + '" r="4"/>';
-    }
-    return '<svg viewBox="0 0 520 230" role="img" aria-label="a접점과 b접점의 기호와 동작 비교">'
-     + '<line x1="260" y1="10" x2="260" y2="220" stroke="#243456" stroke-width="1"/>'
-     + '<g stroke="#9db0d6" stroke-width="2.6" fill="none" stroke-linecap="round">'
-     +   sym(140, 62, false) + sym(380, 62, true)
-     +   sym(140, 148, true) + sym(380, 148, false)
-     + '</g>'
-     + '<g fill="#22d3ee">' + dots(140, 62) + dots(380, 62) + dots(140, 148) + dots(380, 148) + '</g>'
-     + '<g font-size="15" font-weight="800" fill="#eaf1ff" text-anchor="middle">'
-     + '<text x="140" y="24">a접점 (평소 열림)</text><text x="380" y="24">b접점 (평소 닫힘)</text></g>'
-     + '<g font-size="12.5" fill="#9db0d6" text-anchor="middle">'
-     + '<text x="140" y="90">누르기 전 — 끊김</text><text x="380" y="90">누르기 전 — 이어짐</text>'
-     + '<text x="140" y="176">누르면 — 이어짐</text><text x="380" y="176">누르면 — 끊김</text></g>'
-     + '<g font-size="13" font-weight="800" fill="#fbbf24" text-anchor="middle">'
-     + '<text x="140" y="210">회로를 이어 주는 접점</text><text x="380" y="210">회로를 끊어 막는 접점</text></g>'
-     + '</svg>';
-  },
-
-  /* 지연 동작 · 일정 시간 동작 타임차트 */
-  time: function () {
-    return '<svg viewBox="0 0 520 230" role="img" aria-label="지연 동작 회로와 일정 시간 동작 회로의 타임차트 비교">'
-     + '<g stroke="#243456" stroke-width="1"><line x1="120" y1="18" x2="120" y2="212"/>'
-     + '<line x1="300" y1="18" x2="300" y2="212"/></g>'
-     + '<g font-size="13" fill="#9db0d6"><text x="6" y="52">푸시버튼</text>'
-     + '<text x="6" y="122">지연 동작</text><text x="6" y="192">일정시간동작</text></g>'
-     + '<g fill="none" stroke-width="3" stroke-linejoin="round">'
-     + '<path stroke="#9db0d6" d="M100,56 L120,56 L120,34 L140,34 L140,56 L500,56"/>'
-     + '<path stroke="#fbbf24" d="M100,126 L300,126 L300,104 L500,104"/>'
-     + '<path stroke="#34d399" d="M100,196 L120,196 L120,174 L300,174 L300,196 L500,196"/>'
-     + '</g>'
-     + '<g font-size="12" fill="#9db0d6"><text x="126" y="16">누름</text>'
-     + '<text x="306" y="16">설정 시간 뒤</text></g>'
-     + '<g font-size="12.5" font-weight="800"><text x="330" y="98" fill="#fbbf24">늦게 켜진다</text>'
-     + '<text x="150" y="168" fill="#34d399">곧바로 켜지고 …</text>'
-     + '<text x="330" y="216" fill="#34d399">늦게 꺼진다</text></g>'
-     + '</svg>';
-  },
-
-  /* 출력 단자 네 가지 */
-  term: function () {
-    return '<svg viewBox="0 0 520 200" role="img" aria-label="출력 단자 COMP CFM EFM S.V 가 가리키는 것">'
-     + '<g stroke="#2f4a80" fill="#12234a" stroke-width="2">'
-     + '<rect x="20" y="30" width="110" height="58" rx="10"/><rect x="150" y="30" width="110" height="58" rx="10"/>'
-     + '<rect x="280" y="30" width="110" height="58" rx="10"/><rect x="410" y="30" width="90" height="58" rx="10"/></g>'
-     + '<g font-size="19" font-weight="800" fill="#22d3ee" text-anchor="middle">'
-     + '<text x="75" y="67">COMP</text><text x="205" y="67">CFM</text>'
-     + '<text x="335" y="67">EFM</text><text x="455" y="67">S.V</text></g>'
-     + '<g stroke="#2f4a80" stroke-width="2" stroke-dasharray="4 3">'
-     + '<line x1="75" y1="88" x2="75" y2="120"/><line x1="205" y1="88" x2="205" y2="120"/>'
-     + '<line x1="335" y1="88" x2="335" y2="120"/><line x1="455" y1="88" x2="455" y2="120"/></g>'
-     + '<g font-size="14" font-weight="800" fill="#eaf1ff" text-anchor="middle">'
-     + '<text x="75" y="142">압축기</text><text x="205" y="142">응축기 팬</text>'
-     + '<text x="335" y="142">증발기 팬</text><text x="455" y="142">전자밸브</text></g>'
-     + '<g font-size="12" fill="#9db0d6" text-anchor="middle">'
-     + '<text x="75" y="164">모터</text><text x="205" y="164">모터</text>'
-     + '<text x="335" y="164">모터</text><text x="455" y="164">주배관용</text></g>'
-     + '<text x="260" y="192" font-size="12.5" fill="#fbbf24" text-anchor="middle">앞의 세 개는 모터, 마지막 하나만 밸브다</text>'
-     + '</svg>';
-  }
+   그 밖의 그림은 figs.js(배우기 카드와 같은 그림, links/fig.js 로 그림)를 쓴다. (그림20 · 2026-09-30)
+   예전에는 여기에 어두운 바탕용 SVG 4장(cyc · contact · time · term)이 있었다 — 흰 종이 규격으로
+   다시 그려 figs.js 로 옮겼다. 빈칸({{답}})의 답이 그림 이름표에 보이는 장은 labels:false 로 가린다.
+   (예전 이름 FIGS 는 figs.js 의 그림 모음과 겹쳐서 SLIDEFIG 로 바꿨다.) */
+function sf(key, hide) {
+  return function () { return window.FIG ? FIG.svgOf(key, hide ? { labels: false } : {}) : ''; };
+}
+var SLIDEFIG = {
+  cycQ: sf('cycle', 1),
+  contact: sf('contact'), contactQ: sf('contact', 1),
+  relayQ: sf('relay', 1), timeQ: sf('timeChart', 1),
+  partsQ: sf('parts', 1), termQ: sf('termCode', 1), groundQ: sf('ground', 1)
 };
 
 /* ── 슬라이드 원고 ────────────────────────────────────────
@@ -138,7 +50,7 @@ var LESSON = [
  anso:['수동 조작','시퀀스 제어','비례 제어','되먹임(피드백) 제어'], ansa:1,
  anse:'<b>시퀀스 제어</b>다. 순서대로 진행한다는 뜻이며, 자동화 설비 제어의 기본이 된다.'},
 
-{u:'🔌 시퀀스 제어의 기초', t:'접점 — a접점과 b접점', fig:'contact',
+{u:'🔌 시퀀스 제어의 기초', t:'접점 — a접점과 b접점', fig:'contactQ',
  cap:'왼쪽이 a접점, 오른쪽이 b접점 · 위는 누르기 전, 아래는 누른 뒤',
  pts:['<b>a접점</b>(N.O) — 평소에는 <b>{{열려}}</b> 있다가 누르면 붙는다. 회로를 <b>이어 주는</b> 접점.',
       '<b>b접점</b>(N.C) — 평소에는 <b>{{닫혀}}</b> 있다가 누르면 떨어진다. 회로를 <b>끊어 막는</b> 접점.',
@@ -149,7 +61,7 @@ var LESSON = [
  anso:['a접점','b접점','c접점','한시 접점'], ansa:1,
  anse:'<b>b접점</b>(N.C, Normal Close)이다. 평소 닫혀 있어 회로를 끊어 막는 데 쓴다.'},
 
-{u:'🔌 시퀀스 제어의 기초', t:'릴레이 — 여자와 소자',
+{u:'🔌 시퀀스 제어의 기초', t:'릴레이 — 여자와 소자', fig:'relayQ',
  pts:['<b>릴레이(Ry)</b> — 코일에 전류가 흐르면 자석이 되어 <b>접점을 대신 움직여 주는</b> 부품.',
       '코일에 전류가 흘러 접점이 움직인 상태를 <b>{{여자}}</b>, 전류가 끊겨 되돌아간 상태를 <b>{{소자}}</b> 라 한다.',
       '<b>Ry-a</b> 는 「릴레이 Ry 가 가진 a접점」이라는 뜻이다. Ry 가 여자되면 이 접점이 붙는다.',
@@ -248,7 +160,7 @@ var LESSON = [
  anso:['자기 유지 회로','인터록 회로','지연 동작 회로','일정 시간 동작 회로'], ansa:3,
  anse:'<b>일정 시간 동작 회로</b>다. 동시에 켜지고 늦게 꺼진다.'},
 
-{u:'⏱️ 지연 동작 · 일정 시간 동작', t:'헷갈리지 않게 — 타임차트로 비교', fig:'time',
+{u:'⏱️ 지연 동작 · 일정 시간 동작', t:'헷갈리지 않게 — 타임차트로 비교', fig:'timeQ',
  cap:'같은 타이머를 쓰지만 늦어지는 자리가 다르다',
  pts:['<b>지연 동작</b> = 늦게 <b>{{ON}}</b> &nbsp;→&nbsp; 눌러도 한참 뒤에 켜진다.',
       '<b>일정 시간 동작</b> = 동시에 ON, 늦게 <b>{{OFF}}</b> &nbsp;→&nbsp; 누르면 바로 켜지고 나중에 꺼진다.',
@@ -282,7 +194,7 @@ var LESSON = [
  anse:'<b>전자밸브를 닫는다.</b> 그 뒤 압축기가 남은 냉매를 회수하고 저압 스위치로 정지한다.'},
 
 /* ══════ 4묶음 · 표준 냉동 사이클 ══════ */
-{u:'❄️ 표준 냉동 사이클', t:'냉동의 원리와 네 가지 구성', fig:'cyc',
+{u:'❄️ 표준 냉동 사이클', t:'냉동의 원리와 네 가지 구성', fig:'cycQ',
  cap:'냉매는 한 방향으로만 돈다 — 압축 → 응축 → 팽창 → 증발',
  pts:['<b>냉동</b> — 어떤 물체에서 인위적으로 열을 빼앗아 주위보다 <b>낮은 온도로 유지</b>하는 것.',
       '그 일을 하는 물질이 <b>냉매</b>이고, 냉매는 관 속을 <b>돌고 또 돈다.</b>',
@@ -294,7 +206,7 @@ var LESSON = [
        '응축기 → 압축기 → 증발기 → 팽창밸브','팽창밸브 → 압축기 → 응축기 → 증발기'], ansa:0,
  anse:'<b>압축 → 응축 → 팽창 → 증발</b> 순이다. 「압·응·팽·증」으로 외운다.'},
 
-{u:'❄️ 표준 냉동 사이클', t:'압축기 — 사이클의 심장', fig:'cyc',
+{u:'❄️ 표준 냉동 사이클', t:'압축기 — 사이클의 심장', fig:'cycQ',
  cap:'저온·저압 가스를 빨아들여 고온·고압 가스로 내보낸다',
  pts:['증발기에서 나온 <b>저온·저압 가스</b>를 빨아들인다.',
       '이를 압축해 <b>{{고온·고압}}</b> 가스로 만들어 응축기로 밀어낸다.',
@@ -305,7 +217,7 @@ var LESSON = [
  anso:['저온·저압 가스','고온·고압 가스','고온·고압 액체','저온·저압 액체'], ansa:1,
  anse:'<b>고온·고압 가스</b>다. 이 상태로 응축기에 들어가 열을 버리고 액체가 된다.'},
 
-{u:'❄️ 표준 냉동 사이클', t:'응축기 — 열을 버리고 액체가 된다', fig:'cyc',
+{u:'❄️ 표준 냉동 사이클', t:'응축기 — 열을 버리고 액체가 된다', fig:'cycQ',
  cap:'기체 → 액체. 이때 빠져나간 열이 실외기에서 나오는 더운 바람이다',
  pts:['고온·고압 가스의 열을 <b>바깥으로 방출</b>시킨다.',
       '열을 잃은 냉매는 <b>기체 → {{액체}}</b> 로 상태가 바뀐다(응축).',
@@ -316,7 +228,7 @@ var LESSON = [
  anso:['액체 → 기체','기체 → 액체','고체 → 액체','변화 없음'], ansa:1,
  anse:'<b>기체 → 액체</b>다. 열을 밖으로 버리면서 응축된다.'},
 
-{u:'❄️ 표준 냉동 사이클', t:'팽창밸브 — 증발하기 쉽게 만든다', fig:'cyc',
+{u:'❄️ 표준 냉동 사이클', t:'팽창밸브 — 증발하기 쉽게 만든다', fig:'cycQ',
  cap:'고압부와 저압부의 경계가 되는 자리',
  pts:['고온·고압의 <b>액체</b> 냉매를 <b>{{저온·저압}}</b> 의 액체로 단열 팽창시킨다.',
       '목적은 하나 — 증발기에서 <b>{{증발}}</b> 하기 쉬운 상태로 만들어 주는 것.',
@@ -327,7 +239,7 @@ var LESSON = [
  anso:['고온·고압','고온·저압','저온·고압','저온·저압'], ansa:3,
  anse:'<b>저온·저압</b>이다. 단열 팽창으로 압력과 온도가 함께 내려간다.'},
 
-{u:'❄️ 표준 냉동 사이클', t:'증발기 — 실제로 차가워지는 곳', fig:'cyc',
+{u:'❄️ 표준 냉동 사이클', t:'증발기 — 실제로 차가워지는 곳', fig:'cycQ',
  cap:'냉매가 증발하며 주위의 열을 빼앗는다',
  pts:['저압의 액냉매가 <b>{{증발}}</b> 하면서 주위의 <b>열을 흡수</b>한다 → 그 자리가 차가워진다.',
       '냉동 사이클에서 <b>냉각 작용이 실제로 일어나는 곳</b>은 여기 하나뿐이다.',
@@ -339,7 +251,7 @@ var LESSON = [
  anse:'<b>증발기</b>다. 냉매가 증발하면서 주위의 열을 흡수한다.'},
 
 /* ══════ 5묶음 · 계통도의 부속과 출력 단자 ══════ */
-{u:'🧭 계통도의 부속과 출력 단자', t:'전자밸브 (S.V)',
+{u:'🧭 계통도의 부속과 출력 단자', t:'전자밸브 (S.V)', fig:'partsQ',
  pts:['<b>전원 투입 여부</b>에 의해 개·폐되어 <b>{{냉매의 흐름}}</b> 을 통제하는 밸브.',
       '코일에 전기를 넣으면 열리고 끊으면 닫힌다 — 제어 회로가 직접 여닫을 수 있는 밸브다.',
       '펌프 다운 운전과 제상 제어에서 냉매 길을 막는 일을 맡는다.',
@@ -349,7 +261,7 @@ var LESSON = [
  anso:['팽창밸브','전자밸브','수액기','액면계'], ansa:1,
  anse:'<b>전자밸브(S.V)</b>다. 전기 신호로 직접 여닫을 수 있어 자동 제어에 쓰인다.'},
 
-{u:'🧭 계통도의 부속과 출력 단자', t:'수액기 · 필터 드라이어 · 액면계',
+{u:'🧭 계통도의 부속과 출력 단자', t:'수액기 · 필터 드라이어 · 액면계', fig:'partsQ',
  pts:['<b>수액기(리시버)</b> — 응축된 <b>{{액냉매}}</b> 를 모아 두었다가 필요한 만큼 내보낸다.',
       '<b>필터 드라이어</b> — 냉매 속의 <b>{{수분}}</b> 과 이물질을 걸러 낸다.',
       '&nbsp;&nbsp;수분이 남아 있으면 팽창밸브에서 얼어붙어 <b>길을 막는다.</b>',
@@ -359,7 +271,7 @@ var LESSON = [
  anso:['수액기','필터 드라이어','액면계','전자밸브'], ansa:1,
  anse:'<b>필터 드라이어</b>다. 수분을 그대로 두면 팽창밸브가 얼어 막힌다.'},
 
-{u:'🧭 계통도의 부속과 출력 단자', t:'출력 단자 네 가지', fig:'term',
+{u:'🧭 계통도의 부속과 출력 단자', t:'출력 단자 네 가지', fig:'termQ',
  cap:'제어반에서 밖으로 나가는 네 개의 출력 단자',
  pts:['<b>COMP</b> — 압축기 모터의 출력 단자.',
       '<b>{{CFM}}</b> — 응축기 팬 모터의 출력 단자 (Condenser Fan Motor).',
@@ -382,7 +294,7 @@ var LESSON = [
  anse:'<b>팽창밸브</b>다. 압축기와 팽창밸브 두 곳에서만 압력이 크게 바뀐다.'},
 
 /* ══════ 6묶음 · 안전 ══════ */
-{u:'🧯 안전', t:'전기 화재의 원인',
+{u:'🧯 안전', t:'전기 화재의 원인', fig:'groundQ',
  pts:['① <b>누전</b> — 전류가 정해진 길을 벗어나 새어 나간다.',
       '② <b>합선(단락)</b> — 두 전선이 맞붙어 큰 전류가 한꺼번에 흐른다.',
       '③ <b>과전류</b> · ④ <b>설비 노후</b> — 용량을 넘겨 쓰거나 오래된 배선이 열을 낸다.',
@@ -426,5 +338,5 @@ var LESSON = [
 ];
 
 window.LESSON = LESSON;
-window.FIGS   = FIGS;
+window.SLIDEFIG = SLIDEFIG;
 }());
