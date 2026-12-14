@@ -37,7 +37,7 @@ nav.tabs button{flex:1;border:1px solid transparent;background:transparent;color
 nav.tabs button.on{color:var(--ink);background:var(--panel);border-color:var(--line)}
 nav.tabs button .e{font-size:16px;margin-right:4px}
 
-section{display:none;padding-top:16px}
+section:not(.ps-page){display:none;padding-top:16px} /* .ps-page = 공용 슬라이드 A4 인쇄 쪽(이 규칙에 가려 빈 종이가 나오던 것, 12-14) */
 section.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -1046,5 +1046,7 @@ function openSlides(){
 </script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+<!-- 교재 슬라이드 장 주소 · 관련 자료(응용 유인물 · 보충지 · 실습 파일 · 다른 벌의 같은 개념 장) -->
+<script src="slide-materials.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body>
 </html>
