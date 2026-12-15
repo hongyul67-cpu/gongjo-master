@@ -236,7 +236,7 @@ var FIGS = (function () {
       s += t(342, 150, '저압 혼합물', { a: 'e', b: 1, c: C.blue, size: 14, ans: true }) + t(241, 252, '저압가스', { a: 'm', b: 1, c: C.blue, size: 14, ans: true });
       s += arrow(70, 66, 20, 66, { c: C.red, w: 2.4 }) + t(40, 96, '열 방출', { a: 'm', size: 13, c: C.red, b: 1 });
       s += arrow(462, 234, 414, 234, { c: C.blue, w: 2.4 }) + t(440, 206, '열 흡수\n(냉방)', { a: 'm', size: 13, c: C.blue, b: 1 });
-      s += t(241, 150, '냉매 순환', { a: 'm', size: 14, c: C.sub });
+      s += t(241, 116, '냉매 순환', { a: 'm', size: 14, c: C.sub });
       return F.svg(480, 276, s);
     } },
 
