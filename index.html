@@ -141,6 +141,7 @@ svg.cyc{display:block;width:100%;height:auto}
 .step-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
   border-radius:99px;background:var(--cyan);color:#f3f7fa;font-weight:900;font-size:12px;margin-right:6px}
 
+#submitTest[hidden],#backToScore[hidden]{display:none!important}
 .gnote{color:var(--sub);font-size:12.5px;margin-top:10px;line-height:1.6;text-align:center}
 
 /* test */
@@ -268,8 +269,8 @@ svg.cyc{display:block;width:100%;height:auto}
     <div class="def"><b>2개 이상의 회로</b> 중에서 <b>한 개 회로만 동작</b>시키고,
       나머지 회로는 동작할 수 없도록 서로 막아 주는(선입 우선) 회로.</div>
     <div class="kv">
-      <span class="k">PB1 누르면</span><span class="v">Ry1 · <b style="color:var(--red)">RL</b> 동작 (Ry1-b가 Ry2 회로를 차단)</span>
-      <span class="k">PB2 누르면</span><span class="v">Ry2 · <b style="color:var(--green)">GL</b> 동작 (Ry2-b가 Ry1 회로를 차단)</span>
+      <span class="k">PB1만 누르면</span><span class="v">Ry1 · <b style="color:var(--red)">RL</b> 동작 (Ry1-b가 Ry2 회로를 차단)</span>
+      <span class="k">PB2만 누르면</span><span class="v">Ry2 · <b style="color:var(--green)">GL</b> 동작 (Ry2-b가 Ry1 회로를 차단)</span>
       <span class="k">막는 접점</span><span class="v">상대 릴레이의 <b style="color:var(--amber)">b접점(Ry1-b, Ry2-b)</b></span></div>
     <div class="figslot"><div class="fh">🖼️ PB1 을 먼저 눌렀을 때 · 누르면 크게</div><div data-fig="interlock"></div></div>
   </div>
@@ -279,17 +280,15 @@ svg.cyc{display:block;width:100%;height:auto}
     <h3>지연 동작 회로 (한시동작)</h3>
     <div class="diagram"><img src="img/ckt-4.png" alt="지연동작 회로도"><div class="cap">지연 동작 회로도 · 타임차트</div></div>
     <div class="def">타이머에 의해 <b>설정된 시간만큼 늦게 동작</b>하는 회로.
-      동작은 늦지만 <b>복귀는 타이머 코일과 함께</b> 된다. PB1을 ON–OFF 조작하면
+      동작은 늦지만 <b>복귀는 타이머 코일과 함께</b> 된다. PB1을 짧게 누르면 Ry가 자기 유지되어
       설정한 일정 시간 뒤에 부하가 동작.</div>
   </div>
 
   <div class="card">
     <div class="tagrow"><span class="tag cy">일정시간동작</span><span class="tag">타이머 T</span></div>
-    <h3>일정 시간 동작 회로 (한시복귀)</h3>
+    <h3>일정 시간 동작 회로 (한시 b접점)</h3>
     <div class="diagram"><img src="img/ckt-2.png" alt="일정시간동작 회로도"><div class="cap">일정 시간 동작 회로도 · 타임차트</div></div>
-    <div class="def"><b>동시에 동작</b>하고 <b>늦게 복귀</b>되는 회로.
-      PB를 ON–OFF 조작함과 동시에 부하가 동작하고,
-      타이머의 <b>시간 설정 후에 정지</b>(복귀)한다.</div>
+    <div class="def">PB를 짧게 누르면 Ry가 자기 유지되어 램프가 곧바로 켜집니다. 설정 시간이 지나면 <b>T-b가 열려</b> 유지가 풀리고 램프가 꺼집니다. 버튼에서 손을 뗀 뒤부터 시간을 재는 방식과 구별하세요.</div>
     <div class="def" style="border-color:var(--amber);margin-top:8px">
       💡 <b style="color:var(--amber)">헷갈리지 마세요</b> — 지연동작 = <b>늦게 켜짐</b>, 일정시간동작 = <b>동시에 켜지고 늦게 꺼짐</b>.</div>
     <div class="figslot"><div class="fh">🖼️ 두 회로를 타임차트로 나란히 · 누르면 크게</div><div data-fig="timeChart"></div></div>
@@ -308,8 +307,8 @@ svg.cyc{display:block;width:100%;height:auto}
       <path class="flow" d="M400,90 L400,222"/>
       <path class="flow" d="M350,246 L190,246"/>
       <text class="flowlab" x="70" y="150">고압가스</text>
-      <text class="flowlab" x="250" y="54">고압액</text>
-      <text class="flowlab" x="452" y="150">저압액</text>
+      <text class="flowlab" x="260" y="29">고압 액체</text>
+      <text class="flowlab" x="455" y="150">저압 혼합물</text>
       <text class="flowlab" x="270" y="266">저압가스</text>
       <!-- parts -->
       <g class="part" data-p="comp"><rect class="pbody" x="70" y="222" width="100" height="52" rx="10"/>
@@ -343,10 +342,10 @@ svg.cyc{display:block;width:100%;height:auto}
   <div class="card">
     <div class="tagrow"><span class="tag am">전기화재</span><span class="tag am">안전관리</span><span class="tag am">가스</span></div>
     <div class="kv">
-      <span class="k">전기화재 원인</span><span class="v">① 누전 &nbsp;② 합선(단락) &nbsp;③ 과전류 &nbsp;④ 설비 노후 <br><span style="color:var(--sub)">(※ 접지는 화재를 <b style="color:var(--red)">예방</b>하는 것 — 원인 아님)</span></span>
+      <span class="k">전기화재 원인</span><span class="v">① 누전 &nbsp;② 합선(단락) &nbsp;③ 과전류 &nbsp;④ 설비 노후 <br><span style="color:var(--sub)">(※ 보호접지는 고장 때 감전 위험을 줄이는 안전 대책입니다.)</span></span>
       <span class="k">안전관리 목적</span><span class="v">사고의 <b style="color:var(--amber)">미연 방지</b></span>
-      <span class="k">가스 안전수칙</span><span class="v">비눗물로 누출 확인 · 이상 시 전문가 · 점화 확인 · 사용 전 냄새·환기 · <b>사용 후 밸브 잠금</b></span>
-      <span class="k">안전장치 취급</span><span class="v">작업 전 점검 · 결함 항상 점검 · 불량 시 즉시 수정 · 주의/통제사항 준수 <br><span style="color:var(--sub)">(※ 부득이해도 <b style="color:var(--red)">임의 제거 금지</b>)</span></span>
+      <span class="k">가스 안전수칙</span><span class="v">가정용 연료가스는 사용 뒤 <b>연소기 코크와 중간밸브</b>를 잠급니다. 가스 냄새가 나면 전기 스위치를 건드리지 말고 대피해 안전한 곳에서 어른에게 알리고 119에 신고합니다.</span>
+      <span class="k">안전장치 취급</span><span class="v">작업 전 점검 · 결함 항상 점검 · 이상 시 작업 중지·교사 보고 · 주의/통제사항 준수 <br><span style="color:var(--sub)">(※ 부득이해도 <b style="color:var(--red)">임의 제거 금지</b>)</span></span>
     </div>
     <div class="figslot"><div class="fh">🖼️ 접지 — 누전 전류가 가는 길 · 누르면 크게</div><div data-fig="ground"></div></div>
   </div>
@@ -384,15 +383,16 @@ svg.cyc{display:block;width:100%;height:auto}
 <section id="test">
   <div id="testIntro">
     <h2 class="sec">점검 — 졸업고사 대비</h2>
-    <p class="hint">실제 졸업고사 유형을 바탕으로 만든 문제 은행(총 32문항)입니다. 한 번에 풀고 제출하면 점수·오답·해설을 확인할 수 있어요. 시간 제한은 없습니다.</p>
-    <div class="card"><p>📋 객관식 · 회로 / 계통도 / 안전<br>✅ 제출하면 채점 후 <b>선생님께 결과가 전송</b>됩니다.</p></div>
+    <p class="hint">기존 32문항과 수업용 응용 2문항을 담은 문제 은행(총 34문항)입니다. 문제를 풀고 채점하면 점수·오답·해설을 확인할 수 있어요. 시간 제한은 없습니다.</p>
+    <div class="card"><p>📋 객관식 · 회로 / 계통도 / 안전<br>✅ 채점 후 결과와 해설을 확인합니다. 선생님께 보낼 때만 <b>결과 제출하기</b>를 누르세요.</p></div>
     <button class="btn wide" id="startTest20" style="margin-bottom:9px">⚡ 빠른 20문항 (무작위 출제)</button>
-    <button class="btn wide ghost" id="startTestAll">📚 전체 32문항 풀기</button>
+    <button class="btn wide ghost" id="startTestAll">📚 전체 34문항 풀기</button>
   </div>
 
   <div id="testRun" style="display:none">
     <div id="testList"></div>
-    <button class="btn wide" id="submitTest">채점하고 제출하기</button>
+    <button class="btn wide" id="submitTest">채점하기</button>
+    <button class="btn wide ghost" id="backToScore" hidden>결과로 돌아가기</button>
   </div>
 
   <div id="testResult" style="display:none">
@@ -404,7 +404,7 @@ svg.cyc{display:block;width:100%;height:auto}
       <button class="btn ghost" style="flex:1" id="rReview">오답 · 해설 보기</button>
       <button class="btn" style="flex:1" id="rRetry">다시 풀기</button>
     </div>
-    <div id="reviewList"></div>
+    <button class="btn wide ghost" id="sendScore">결과 제출하기</button><div id="reviewList"></div>
   </div>
 </section>
 
@@ -493,8 +493,8 @@ var CIRCUITS = {
 var PARTS = {
   comp:{name:"압축기",   code:"COMP", role:"저온·저압의 냉매 가스를 흡입해 <b>고온·고압 가스</b>로 압축한다. 출력단자 <b>COMP</b> = 압축기 모터."},
   cond:{name:"응축기",   code:"CFM",  role:"고온·고압 가스의 열을 밖으로 방출해 <b>액체로 응축</b>시킨다. 출력단자 <b>CFM</b> = 응축기 팬 모터."},
-  exp: {name:"팽창밸브", code:"",     role:"고온·고압의 액냉매를 <b>저온·저압으로 단열 팽창</b>시켜 증발하기 쉽게 만든다."},
-  evap:{name:"증발기",   code:"EFM",  role:"저압 액냉매가 <b>증발하며 주위의 열을 흡수</b>(냉각)한다. 출력단자 <b>EFM</b> = 증발기 팬 모터."},
+  exp: {name:"팽창밸브", code:"",     role:"고압 액체 냉매의 압력을 낮추고 유량을 조절한다. 이 모형에서 출구는 <b>저온·저압의 액체와 증기 혼합물</b>이다."},
+  evap:{name:"증발기",   code:"EFM",  role:"저압 혼합물의 액체 성분이 <b>증발하며 주위의 열을 흡수</b>(냉각)한다. 출력단자 <b>EFM</b> = 증발기 팬 모터."},
   sv:  {name:"전자밸브", code:"S.V",  role:"전원 투입 여부에 따라 <b>개·폐</b>되어 <b>냉매의 흐름을 통제</b>한다. 출력단자 <b>S.V</b>."}
 };
 
@@ -542,6 +542,13 @@ function openRun(name){
 }
 function setProg(done,total){GProg.style.width=(done/total*100)+'%';}
 
+function showReason(reason,next,last){
+  GNote.innerHTML=reason+'<button class="btn wide" type="button" id="roundNext" style="margin-top:10px">'+(last?'결과 보기':'다음 문제')+'</button>';
+  var button=GNote.querySelector('button');
+  button.onclick=function(){button.disabled=true;GNote.textContent='';next();};
+  button.focus({preventScroll:true});
+  GNote.scrollIntoView({block:'nearest'});
+}
 function startGame(g){
   if(g==='circuit') gCircuit();
   else if(g==='cycle') gCycle();
@@ -576,12 +583,12 @@ function gLocate(){
   var Q=[
     {p:'comp', ask:'냉매를 흡입해 <b>고온·고압 가스로 압축</b>하는 곳'},
     {p:'cond', ask:'고온·고압 가스의 <b>열을 방출해 액화</b>시키는 곳'},
-    {p:'exp',  ask:'고온·고압 액냉매를 <b>저온·저압으로 단열 팽창</b>시키는 곳'},
+    {p:'exp',  ask:'고압 액체 냉매의 <b>압력을 낮추고 증발기로 가는 양을 조절</b>하는 곳'},
     {p:'evap', ask:'냉매가 <b>증발하며 주위 열을 흡수</b>(냉각)하는 곳'},
     {p:'sv',   ask:'전원 투입 여부로 <b>개·폐되어 냉매 흐름을 통제</b>하는 곳'},
     {p:'comp', ask:'출력단자 <b>COMP</b>(모터)에 해당하는 부품'},
-    {p:'cond', ask:'출력단자 <b>CFM</b>(팬 모터)에 해당하는 부품'},
-    {p:'evap', ask:'출력단자 <b>EFM</b>(팬 모터)에 해당하는 부품'}
+    {p:'cond', ask:'출력단자 <b>CFM</b>이 구동하는 팬이 달린 열교환기'},
+    {p:'evap', ask:'출력단자 <b>EFM</b>이 구동하는 팬이 달린 열교환기'}
   ];
   var rounds=shuffle(Q), i=0, miss=0;
   function render(){
@@ -591,6 +598,7 @@ function gLocate(){
     GBody.innerHTML='<div class="q"><span class="num">'+(i+1)+'/'+rounds.length+'</span>'+r.ask+' — 계통도에서 눌러보세요</div>'
       +'<div class="refbox">'+CYC_SVG+'</div>';
     var svg=GBody.querySelector('.cyc');
+    svg.querySelectorAll('.pcode').forEach(function(t){t.textContent='';});
     svg.querySelectorAll('.part').forEach(function(g){
       g.addEventListener('click',function(){
         if(svg.classList.contains('locked')) return;
@@ -602,7 +610,7 @@ function gLocate(){
           var right=svg.querySelector('.part[data-p="'+r.p+'"]'); if(right) right.classList.add('correct');
           GNote.innerHTML='정답은 <b>'+PARTS[r.p].name+'</b> 입니다.';
         }
-        setTimeout(function(){ GNote.innerHTML=''; i++; render(); }, correct?720:1250);
+        showReason((correct?'맞았습니다. ':'다시 확인하세요. ')+PARTS[r.p].name+' — '+PARTS[r.p].role,function(){i++;render();},i+1===rounds.length);
       });
     });
   }
@@ -644,7 +652,7 @@ function runMCQ(opts){
           else b.classList.add('dim');
         });
         if(correct){FX.ok(btn);} else {FX.no(btn); miss++;}
-        setTimeout(function(){i++;render();}, correct?620:1050);
+        showReason((correct?'맞았습니다. ':'다시 확인하세요. ')+r.answer+' — '+r.why,function(){i++;render();},i+1===rounds.length);
       });
     });
   }
@@ -667,7 +675,7 @@ function gCircuit(){
   var allNames=keys.map(function(k){return CIRCUITS[k].name;});
   var rounds=pool.map(function(k){
     return {question:'이 회로도가 나타내는 회로는?', img:CIRCUITS[k].img,
-      choices:allNames, answer:CIRCUITS[k].name};
+      choices:allNames, answer:CIRCUITS[k].name, why:{inter:"두 릴레이의 b접점이 상대 코일의 경로에 있습니다.",self:"PB1과 나란한 Ry-a가 버튼을 대신해 전류 경로를 유지합니다.",delay:"T-a가 설정 시간 뒤 닫혀 램프가 켜집니다.",fixed:"램프는 바로 켜지고, T-b가 설정 시간 뒤 열리면 유지가 풀립니다."}[k]};
   });
   runMCQ({name:'🔀 회로 이름 맞히기', rounds:rounds});
 }
@@ -675,8 +683,8 @@ function gCircuit(){
 /* G3 부품 역할 맞히기 */
 function gPart(){
   var Q=[
-    {q:'전원 투입 여부에 따라 개·폐되어 <b>냉매의 흐름을 통제</b>하는 것은?', a:'전자밸브'},
-    {q:'고온·고압 액냉매를 <b>저온·저압으로 단열 팽창</b>시키는 것은?', a:'팽창밸브'},
+    {q:'이 회로에서 코일 전원으로 유로를 열고 닫아 <b>냉매의 흐름을 통제</b>하는 것은?', a:'전자밸브'},
+    {q:'고압 액체 냉매의 <b>압력을 낮추고 증발기로 가는 양을 조절</b>하는 것은?', a:'팽창밸브'},
     {q:'냉매를 흡입해 <b>고온·고압 가스로 압축</b>하는 것은?', a:'압축기'},
     {q:'냉매가 <b>증발하며 주위 열을 흡수</b>(냉각)하는 곳은?', a:'증발기'},
     {q:'고온·고압 가스의 열을 방출해 <b>액체로 응축</b>시키는 곳은?', a:'응축기'},
@@ -686,7 +694,7 @@ function gPart(){
   ];
   var choices=['압축기','응축기','팽창밸브','증발기','전자밸브'];
   var rounds=shuffle(Q).map(function(o){
-    return {question:o.q, choices:choices, answer:o.a};
+    return {question:o.q, choices:choices, answer:o.a, why:Object.values(PARTS).find(function(p){return p.name===o.a;}).role};
   });
   runMCQ({name:'🧩 부품 역할 맞히기', rounds:rounds});
 }
@@ -695,12 +703,12 @@ function gPart(){
 function gSafety(){
   openRun('🛡️ 안전 O · X');
   var Q=shuffle([
-    {s:'접지는 전기 화재의 원인이다.', a:false, why:'접지는 화재·감전을 <b>예방</b>합니다. 원인은 누전·합선·과전류·설비노후.'},
+    {s:'정상적인 보호접지 자체는 전기 화재의 대표 원인이다.', a:false, why:'보호접지는 감전 위험을 줄입니다. 누전·합선·과전류·설비 노후가 대표 위험 요인입니다.'},
     {s:'누전, 합선, 과전류는 전기 화재의 원인이다.', a:true, why:'설비 노후까지 4가지가 대표적 원인.'},
     {s:'안전관리의 주된 목적은 사고의 미연 방지다.', a:true, why:'사고를 미리 막는 것이 핵심 목적.'},
     {s:'안전장치는 작업에 방해되면 임의로 제거해도 된다.', a:false, why:'부득이해도 <b>임의 제거 금지</b>. 항상 점검·준수.'},
-    {s:'가스는 사용 후 반드시 안전 밸브를 잠근다.', a:true, why:'사용 후 밸브 잠금은 기본 수칙.'},
-    {s:'가스 누출은 비눗물(거품)로 확인할 수 있다.', a:true, why:'새는 곳에서 거품이 생겨 확인 가능.'},
+    {s:'가정용 가스레인지를 다 쓴 뒤에는 연소기 코크와 중간밸브를 잠근다.', a:true, why:'사용을 마치면 연소기 코크와 중간밸브를 잠급니다. 압력이 비정상적으로 높을 때 작동하는 안전밸브와 구별하세요.'},
+    {s:'정기 점검에서 가스 연결부의 비눗물에 거품이 계속 새로 생기면 누출을 의심한다.', a:true, why:'새는 가스가 거품을 만듭니다. 실제 누출이 의심되면 학생이 직접 확인하지 말고 스위치 조작 없이 대피해 안전한 곳에서 신고합니다.'},
     {s:'안전장치는 작업 전에 점검할 필요가 없다.', a:false, why:'안전장치는 <b>반드시 작업 전</b> 점검.'},
     {s:'설비 노후도 전기 화재의 원인이 될 수 있다.', a:true, why:'절연 열화 등으로 화재 위험이 커집니다.'}
   ]);
@@ -719,7 +727,7 @@ function gSafety(){
         GBody.querySelectorAll('.oxbtn').forEach(function(x){x.disabled=true;});
         if(correct) FX.ok(b); else {FX.no(b); miss++;}
         GNote.innerHTML='정답: <b style="color:'+(r.a?'#34d399':'#fb7185')+'">'+(r.a?'맞다 ⭕':'아니다 ❌')+'</b> — '+r.why;
-        setTimeout(function(){GNote.innerHTML='';i++;render();},1350);
+        showReason(GNote.innerHTML,function(){i++;render();},i+1===Q.length);
       });
     });
   }
@@ -737,7 +745,7 @@ function gSafety(){
 function gCycle(){
   openRun('❄️ 냉동 사이클 순서');
   var CORRECT=['압축기','응축기','팽창밸브','증발기'];
-  var placed=[];
+  var placed=[], misses=0;
   function render(){
     var line='<div class="orderline" id="line">';
     if(placed.length===0) line+='<span class="slot">아래에서 순서대로 눌러 배치하세요 (냉매가 도는 순서)</span>';
@@ -746,16 +754,16 @@ function gCycle(){
     var remain=CORRECT.filter(function(c){return placed.indexOf(c)<0;});
     var pool='<div class="pool">'+shuffle(remain).map(function(c){
       return '<button class="chip" data-c="'+c+'">'+c+'</button>';}).join('')+'</div>';
-    GBody.innerHTML='<div class="q" style="font-size:15px">냉매는 어떤 순서로 순환할까요?</div>'+line+pool;
+    GBody.innerHTML='<div class="q" style="font-size:15px">압축기를 첫 칸에 놓고 네 주요 장치를 순환 순서대로 고르세요.</div>'+line+pool;
     GBody.querySelectorAll('.pool .chip').forEach(function(b){
       b.addEventListener('click',function(){
         var c=b.dataset.c, expect=CORRECT[placed.length];
         if(c===expect){ placed.push(c); FX.ok(b);
-          if(placed.length===CORRECT.length){ setProg(1,1); setTimeout(win,500); }
-          else { setProg(placed.length,CORRECT.length); setTimeout(render,420); }
-        } else { FX.no(b);
-          GNote.innerHTML='아직이에요! 지금 순서에 올 부품은 <b>'+expect+'</b> 입니다.';
-          setTimeout(function(){GNote.innerHTML='';},1400);
+          GBody.querySelectorAll('.chip').forEach(function(chip){chip.disabled=true;});
+          if(placed.length===CORRECT.length){ setProg(1,1); showReason('증발기에서 열을 받아 증발한 냉매가 압축기로 돌아옵니다.',win,true); }
+          else { setProg(placed.length,CORRECT.length); showReason([null,'압축한 고압 증기는 다음 장치에서 열을 방출합니다.','응축된 고압 액체는 다음 장치에서 압력이 낮아집니다.','저압 혼합물은 다음 장치에서 열을 받습니다.'][placed.length],render,false); }
+         } else { FX.no(b); misses++; b.disabled=true;
+          GNote.textContent='순서를 다시 확인하세요. 현재 장치 출구의 압력과 다음 장치에서 일어나는 변화를 생각해 보세요.';
         }
       });
     });
@@ -764,7 +772,7 @@ function gCycle(){
     GBody.innerHTML='<div class="card" style="text-align:center;line-height:1.9;font-weight:800">'
       +'압축기 <span style="color:var(--cyan)">→</span> 응축기 <span style="color:var(--cyan)">→</span> 팽창밸브 <span style="color:var(--cyan)">→</span> 증발기 <span style="color:var(--cyan)">→</span> (다시 압축기)</div>';
     FX.banner({icon:'❄️',title:'사이클 완성!',sub:'냉매 순환 순서를 마스터했어요 · 점수 '+FX.score(),
-      stars:3,btn:'게임 선택으로',onClose:function(){document.getElementById('gBack').click();}});
+      stars:FX.starsFor(misses),btn:'게임 선택으로',onClose:function(){document.getElementById('gBack').click();}});
   }
   render();
 }
@@ -774,10 +782,10 @@ var TEST=[
  {q:'이 제어회로도가 나타내는 회로는?', img:'img/ckt-1.png',
   o:['자기 유지 회로','인터록 회로','지연 동작 회로','일정 시간 동작 회로','온도·압력·제상 회로'],a:1,
   e:'2개 이상 회로 중 한 개만 동작시키고 나머지는 막는 인터록 회로.'},
- {q:'아래 회로도에서 푸시버튼 <b>PB1</b>을 눌렀을 때 동작되는 릴레이와 램프는?', img:'img/ckt-1.png',
+ {q:'아래 회로의 초기 상태에서 <b>PB1</b>만 눌렀을 때 동작되는 릴레이와 램프는?', img:'img/ckt-1.png',
   o:['Ry1, RL','Ry2, RL','Ry1, GL','Ry2, GL','Ry1, Ry2, GL'],a:0,
   e:'PB1 → Ry1과 RL 동작. (Ry1-b가 Ry2 회로를 차단)'},
- {q:'아래 회로도에서 푸시버튼 <b>PB2</b>를 눌렀을 때 동작되는 릴레이와 램프는?', img:'img/ckt-1.png',
+ {q:'아래 회로의 초기 상태에서 <b>PB2</b>만 눌렀을 때 동작되는 릴레이와 램프는?', img:'img/ckt-1.png',
   o:['Ry1, RL','Ry2, RL','Ry1, GL','Ry2, GL','Ry1, Ry2, GL'],a:3,
   e:'PB2 → Ry2와 GL 동작. (Ry2-b가 Ry1 회로를 차단)'},
  {q:'이 제어회로도가 나타내는 회로는?', img:'img/ckt-4.png',
@@ -785,28 +793,28 @@ var TEST=[
   e:'타이머 설정 시간만큼 늦게 동작 → 지연(한시) 동작 회로.'},
  {q:'이 제어회로도가 나타내는 회로는?', img:'img/ckt-2.png',
   o:['자기 유지 회로','인터록 회로','지연 동작 회로','일정 시간 동작 회로','온도·압력·제상 회로'],a:3,
-  e:'동시에 동작하고 타이머 설정 시간 후 정지 → 일정 시간 동작 회로.'},
+  e:'PB를 짧게 누르면 램프가 바로 켜집니다. 설정 시간이 지나 T-b가 열리면 자기 유지가 풀려 꺼집니다.'},
  {q:'순간 동작으로 만들어진 입력 신호가 제거되어도 전자접촉기의 동작을 계속 지켜주는 회로는?',
   o:['자기 유지 회로','인터록 회로','지연 동작 회로','일정 시간 동작 회로','온도·압력·제상 회로'],a:0,
   e:'입력이 사라져도 스스로 동작을 유지 → 자기 유지 회로.'},
  {q:'자기 유지 회로도에서 <b>자기유지접점</b>은?', img:'img/ckt-3.png',
   o:['PB1','PB2','Ry','RL','Ry-a'],a:4,
   e:'PB1과 병렬로 붙어 전류를 스스로 유지하는 릴레이 a접점 = Ry-a.'},
- {q:'출력단자 <b>COMP</b>가 나타내는 것은?',
+ {q:'이 실험 장치에서 <b>COMP</b>가 구동하는 모터의 장치는?',
   o:['압축기','응축기','증발기','팽창밸브','전자밸브'],a:0,
   e:'COMP = 압축기 모터의 출력 단자.'},
- {q:'출력단자 <b>CFM</b>가 나타내는 것은?',
+ {q:'이 실험 장치에서 <b>CFM</b>가 구동하는 팬이 달린 열교환기는?',
   o:['압축기','응축기','증발기','팽창밸브','전자밸브'],a:1,
   e:'CFM = 응축기(Condenser) 팬 모터의 출력 단자.'},
- {q:'출력단자 <b>EFM</b>가 나타내는 것은?',
+ {q:'이 실험 장치에서 <b>EFM</b>가 구동하는 팬이 달린 열교환기는?',
   o:['압축기','응축기','증발기','팽창밸브','전자밸브'],a:2,
   e:'EFM = 증발기(Evaporator) 팬 모터의 출력 단자.'},
- {q:'전원 투입 여부에 따라 개·폐되어 냉매의 흐름을 통제하는 것은?',
+ {q:'이 회로에서 코일 전원으로 유로를 열고 닫아 냉매의 흐름을 통제하는 것은?',
   o:['압축기','응축기','증발기','팽창밸브','전자밸브'],a:4,
   e:'전자밸브(S.V) — 전원 ON/OFF로 냉매 흐름을 열고 닫음.'},
  {q:'고온·고압의 액체 냉매를 저온·저압으로 단열 팽창시키는 것은?',
   o:['압축기','응축기','증발기','팽창밸브','전자밸브'],a:3,
-  e:'팽창밸브 — 증발하기 쉽도록 저온·저압으로 단열 팽창.'},
+  e:'팽창밸브는 압력을 낮추고 증발기로 들어갈 냉매의 양을 조절합니다.'},
  {q:'냉동 사이클의 순환 순서로 옳은 것은?',
   o:['압축기→응축기→팽창밸브→증발기','압축기→증발기→팽창밸브→응축기',
      '응축기→압축기→증발기→팽창밸브','증발기→팽창밸브→응축기→압축기','팽창밸브→압축기→응축기→증발기'],a:0,
@@ -819,18 +827,18 @@ var TEST=[
   e:'S.V = 냉동 실험 장치 주배관용 전자밸브 출력 단자.'},
  {q:'전기 화재의 원인으로 거리가 <b>먼</b> 것은?',
   o:['누전','합선','접지','과전류','설비 노후'],a:2,
-  e:'접지는 화재·감전을 예방하는 것. 원인이 아님.'},
+  e:'정상적인 보호접지는 감전 위험을 줄이는 대책입니다. 합선과 과전류 등은 발열을 일으킬 수 있습니다.'},
  {q:'안전관리의 주된 목적을 바르게 설명한 것은?',
   o:['사고 후 처리','사상자의 치료','생산원가 절감','작업장 관리','사고의 미연 방지'],a:4,
   e:'안전관리의 핵심은 사고를 미리 막는 것.'},
- {q:'가스 안전 수칙으로 <b>알맞지 않은</b> 것은?',
-  o:['사용 후에는 반드시 안전 밸브를 잠근다','가스가 새는지 비눗물로 확인한다',
-     '사용 전 냄새가 나는지 확인하고 환기시킨다','점화할 때 불이 붙었는지 확인한다',
-     '가스가 새면 환기팬을 켜 스파크로 배출한다'],a:4,
-  e:'누출 시 스위치·스파크는 폭발 위험! 밸브 잠그고 창문으로 환기해야 함.'},
+ {q:'가정용 연료가스 안전 수칙으로 <b>알맞지 않은</b> 것은?',
+  o:['사용 후 연소기 코크와 중간밸브를 잠근다','기구에 이상이 있으면 사용을 멈추고 전문가에게 맡긴다',
+     '가스 냄새가 나면 전등 스위치를 건드리지 않는다','점화할 때 불이 붙었는지 확인한다',
+     '가스 냄새가 나면 전동 환기팬을 켠다'],a:4,
+  e:'스위치 조작 때 불꽃이 튈 수 있습니다. 전기 기구를 조작하지 말고 대피해 안전한 곳에서 119에 신고합니다.'},
  {q:'안전장치의 취급에 관한 사항 중 <b>틀린</b> 것은?',
   o:['반드시 작업 전에 점검한다','구조상 결함 유무를 항상 점검한다',
-     '불량할 때는 즉시 수정한 다음 작업한다','주의·통제 사항을 반드시 준수한다',
+     '불량하면 작업을 멈추고 담당자에게 알린다','주의·통제 사항을 반드시 준수한다',
      '작업 형편상 부득이하면 일시 제거해도 좋다'],a:4,
   e:'안전장치는 부득이해도 임의로 제거하면 안 됨.'},
  {q:'지연 동작 회로와 일정 시간 동작 회로의 차이로 옳은 것은?',
@@ -850,31 +858,37 @@ var TEST=[
   e:'설정 시간을 만드는 타이머(T)가 핵심 소자.'},
  {q:'증발기에서 냉매가 하는 작용으로 옳은 것은?',
   o:['열을 방출한다','냉매를 압축한다','주위의 열을 흡수(냉각)한다','냉매를 응축시킨다','냉매를 팽창시킨다'],a:2,
-  e:'증발기: 저압 액냉매가 증발하며 주위 열을 흡수 → 냉각 효과.'},
+  e:'증발기: 저압 혼합물의 액체 성분이 증발하며 주위 열을 흡수 → 냉각 효과.'},
  {q:'응축기에서 일어나는 냉매의 <b>상태 변화</b>는?',
   o:['액체 → 기체','고체 → 액체','변화 없음','기체 → 액체','기체 → 고체'],a:3,
   e:'응축기: 고온·고압 가스가 열을 방출하며 액체로 응축(기체→액체).'},
  {q:'팽창밸브를 통과한 직후 냉매의 상태로 옳은 것은?',
   o:['고온·고압','고온·저압','저온·고압','상온·상압','저온·저압'],a:4,
-  e:'팽창밸브는 고온·고압 액냉매를 저온·저압으로 단열 팽창시킴.'},
- {q:'냉매의 <b>흐름과 충전량을 눈으로 확인</b>하는 것은?',
+  e:'이 냉동 모형에서는 팽창밸브를 지나 압력이 낮아지며 일부가 기화해 저온·저압의 액체와 증기가 섞입니다.'},
+ {q:'액관에서 냉매의 <b>흐름과 기포를 눈으로 관찰</b>하는 부품은?',
   o:['수액기','필터 드라이어','팽창밸브','압축기','액면계(사이트글라스)'],a:4,
-  e:'액면계(사이트 글라스)로 냉매 흐름·기포·충전 상태를 확인.'},
+  e:'사이트글라스의 투명창으로 액관의 흐름과 기포를 봅니다. 기포만으로 충전량을 단정할 수 없습니다.'},
  {q:'응축된 <b>액체 냉매를 저장</b>하는 것은?',
   o:['응축기','수액기(리시버)','증발기','압축기','전자밸브'],a:1,
   e:'수액기(리시버)는 액냉매를 모아 저장했다가 필요량을 공급.'},
  {q:'냉동 사이클에서 <b>압축기 바로 다음</b>에 오는 것은?',
   o:['증발기','응축기','팽창밸브','전자밸브','수액기'],a:1,
   e:'압축기 → 응축기 → 팽창밸브 → 증발기 순.'},
- {q:'가스가 새는 것을 발견했을 때 <b>가장 먼저</b> 할 일은?',
-  o:['환기팬을 켠다','전등을 켜서 확인한다','밸브를 잠그고 창문을 열어 환기한다','성냥불로 새는 곳을 찾는다','그대로 계속 사용한다'],a:2,
-  e:'스위치·불꽃은 폭발 위험! 밸브를 잠그고 창문으로 자연 환기.'},
+ {q:'학생이 실내에서 연료가스 냄새를 맡았을 때 <b>안전한 대응</b>은?',
+  o:['환기팬을 켠다','전등을 켜서 확인한다','스위치를 건드리지 않고 대피해 안전한 곳에서 신고한다','성냥불로 새는 곳을 찾는다','그대로 계속 사용한다'],a:2,
+  e:'전기 스위치와 불꽃은 점화 위험이 있습니다. 원인을 찾으러 머물지 말고 대피한 뒤 안전한 곳에서 선생님과 119에 알립니다.'},
  {q:'안전장치에 대한 설명으로 <b>옳은</b> 것은?',
   o:['작업에 방해되면 제거한다','작업 전 반드시 점검한다','불량해도 그대로 사용한다','점검할 필요가 없다','작업이 끝난 뒤에만 점검한다'],a:1,
-  e:'안전장치는 작업 전 반드시 점검하고, 임의 제거 금지.'},
+  e:'안전장치는 작업 전 반드시 점검합니다. 이상이 있으면 중지하고 담당자에게 알립니다.'},
  {q:'전기 화재의 <b>원인</b>에 해당하는 것끼리 묶인 것은?',
   o:['누전·합선·과전류·설비 노후','접지·누전·합선·과전류','접지·절연·차단·환기','냉각·압축·응축·팽창','점검·정비·교체·청소'],a:0,
-  e:'전기 화재 원인 4가지: 누전·합선(단락)·과전류·설비 노후.'}
+  e:'전기 화재 원인 4가지: 누전·합선(단락)·과전류·설비 노후.'},
+ {q:'[응용] 이 수업의 냉동 모형에서 팽창밸브 직후 일부 냉매가 기화했습니다. 증발기로 들어가는 상태는?',
+  o:['고압 증기만','저압 액체만','고압 액체만','저압 증기만','저압의 액체와 증기 혼합물'],a:4,
+  e:'압력이 낮아질 때 일부만 기화하므로 남아 있는 액체와 증기가 함께 들어갑니다. 증발기에서는 액체 성분이 열을 받아 증발합니다.'},
+ {q:'[응용] 냉매 액관의 사이트글라스에 기포가 보입니다. 이 관찰로 뒷받침할 수 있는 판단은?',
+  o:['충전량이 정확히 절반이다','액관에 기포가 보이지만 원인은 더 확인해야 한다','압축기가 반드시 고장 났다','냉매가 하나도 없다','필터가 반드시 막혔다'],a:1,
+  e:'액체 냉매가 충분히 식지 않아도 기포가 보일 수 있습니다. 관찰 기록만으로 냉매량이나 고장 원인을 확정할 수 없습니다.'}
 ];
 
 var testAns=[];
@@ -886,13 +900,13 @@ document.getElementById('startTestAll').addEventListener('click',function(){buil
 document.getElementById('rRetry').addEventListener('click',function(){
   document.getElementById('testResult').style.display='none'; buildTest(lastCount);
 });
-document.getElementById('rReview').addEventListener('click',function(){
-  var rl=document.getElementById('reviewList');
-  rl.style.display = rl.style.display==='none'||!rl.style.display ? 'block':'none';
-});
-
+document.getElementById('backToScore').onclick=function(){
+  document.getElementById('testRun').style.display='none';
+  document.getElementById('testResult').style.display='block';
+};
 function buildTest(count){
   lastCount=count;
+  document.getElementById('submitTest').disabled=false;document.getElementById('submitTest').hidden=false;document.getElementById('backToScore').hidden=true;
   QT = count ? shuffle(TEST).slice(0,count) : TEST.slice();
   testAns=new Array(QT.length).fill(-1);
   document.getElementById('testIntro').style.display='none';
@@ -930,6 +944,11 @@ document.getElementById('submitTest').addEventListener('click',function(){
 });
 
 function gradeTest(){
+  var submit=document.getElementById('submitTest');
+  if(submit.disabled)return;
+  submit.disabled=true;
+  submit.hidden=true;
+  document.getElementById('backToScore').hidden=false;
   var correct=0, wrong=[];
   document.querySelectorAll('#testList .tq').forEach(function(tq){
     var i=+tq.dataset.i, t=QT[i], pick=testAns[i];
@@ -956,13 +975,13 @@ function gradeTest(){
   };
   document.getElementById('rReview').textContent='시험지에서 오답·해설 보기';
   window.scrollTo({top:0,behavior:'smooth'});
-  if(score===100) FX.banner({icon:'🏆',title:'만점!',sub:total+'문제 전부 정답이에요!',stars:3,btn:'결과 제출하기',
-      onClose:submitResult});
+  if(score===100) FX.banner({icon:'🏆',title:'만점!',sub:total+'문제 전부 정답이에요!',stars:3,btn:'결과 보기',
+      onClose:function(){}});
   // 결과 제출
   window.__lastResult={score:score,correct:correct,total:total,wrong:wrong};
   /* 랭킹전 — 채점 후 RP 정산 */
   if(window.RankKit) RankKit.award(score,'공조냉동 자동제어');
-  if(score!==100) setTimeout(submitResult,600);
+  document.getElementById('sendScore').onclick=submitResult;
   function submitResult(){
     if(window.ResultCollector) ResultCollector.open({
       score:score, correct:correct, total:total, wrong:wrong,
@@ -975,7 +994,7 @@ function gradeTest(){
      뷰어 사본은 두지 않는다 — 고칠 일이 생기면 links 저장소에서 고친다. -->
 <!-- 그림 — fig.js(공용)·figs.js(이 저장소). 배우기 카드와 슬라이드가 같은 그림을 쓴다 -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
-<script src="figs.js"></script>
+<script src="figs.js?v=1216-1"></script>
 <script>if(window.FIG) FIG.mount(document.getElementById('learn'));</script>
 <style>
 /* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
@@ -991,7 +1010,7 @@ span.gi-veil{display:inline-block}
 #bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
 .ps-root .gi-qlock{display:none!important}
 </style>
-<script src="lesson.js"></script>
+<script src="lesson.js?v=1216-1"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>
 /* ── 수업 슬라이드 (교실 화면용) ──────────────────────────
@@ -1002,24 +1021,6 @@ function openSlides(){
     alert('수업 슬라이드를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.'); return;
   }
   var ALL=window.LESSON, SF=window.SLIDEFIG||{};
-  /* 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림 — 띄어쓰기·기호는 빼고 견준다(12-09) */
-  var norm=function(x){ return String(x).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/[\s·,()\[\]~\-–—→\/:.「」]+/g,''); };
-  var leak=function(txt, pts){
-    var T=norm(txt), re=/\{\{([^}]+)\}\}/g, m, all=(pts||[]).join(' ');
-    while((m=re.exec(all))){ var A=norm(m[1]); if(A && T.indexOf(A)>=0) return true; }
-    return false;
-  };
-  var QLOCK=function(w){ return '<span class="gi-qlock">🔒 빈칸을 다 열면 '+w+'가 보여요</span>'; };
-  var VW=function(x){ return '<span class="gi-veil">'+x+'</span>'; };
-  ALL.forEach(function(s){
-    var lk=function(t){ return t!=null && t!=='' && leak(t, s.pts); };
-    if(s.cap && !s._capv && lk(s.cap)){ s.cap=VW(s.cap); s._capv=1; }
-    if(s._qv) return; s._qv=1;
-    if(lk(s.ask)) s.ask=QLOCK('발문')+VW(s.ask);
-    if(s.ansq && (lk(s.ansq) || (s.anso||[]).some(lk) || lk(s.anse))){
-      s.ansq=QLOCK('퀴즈')+VW(s.ansq); s.anso=(s.anso||[]).map(VW); if(s.anse) s.anse=VW(s.anse);
-    } else if(!s.ansq && lk(s.anse)) s.anse=VW(s.anse);
-  });
   var units=[]; ALL.forEach(function(s){ if(units.indexOf(s.u)<0) units.push(s.u); });
   var menu=units.map(function(u){
     var list=ALL.filter(function(s){return s.u===u;});
@@ -1034,12 +1035,12 @@ function openSlides(){
               run:{ kind:'blank' } });
   BoardPro.open({
     title:'📽️ 공조냉동 자동제어 · 수업 슬라이드',
-    sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
-        '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+    sub:'그림 설명 뒤 <b>같이 복습하자</b>에서 질문과 근거를 확인합니다.<br>'+
+        '형성평가는 단원별 메뉴에서 엽니다.',
     menu: menu,
     fig: function(s){
       var h=(s.fig && SF[s.fig]) ? SF[s.fig]() : '';
-      return (h && leak(h, s.pts)) ? '<div class="gi-vw"><div class="gi-veil">'+h+'</div></div>' : h;
+      return h;
     }
   });
 }
@@ -1047,6 +1048,6 @@ function openSlides(){
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <!-- 교재 슬라이드 장 주소 · 관련 자료(응용 유인물 · 보충지 · 실습 파일 · 다른 벌의 같은 개념 장) -->
-<script src="slide-materials.js"></script>
+<script src="slide-materials.js?v=1216"></script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body>
 </html>

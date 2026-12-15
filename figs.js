@@ -233,7 +233,7 @@ var FIGS = (function () {
       var B = [[72, 40, '응축기'], [290, 40, '팽창밸브'], [72, 208, '압축기'], [290, 208, '증발기']];
       B.forEach(function (b) { s += box(b[0], b[1], 120, 52, { fill: '#fff', c: C.ink, w: 2, label: b[2], size: 17, ans: true }); });
       s += t(140, 150, '고압가스', { b: 1, c: C.red, size: 14, ans: true }) + t(241, 50, '고압액', { a: 'm', b: 1, c: C.red, size: 14, ans: true });
-      s += t(342, 150, '저압액', { a: 'e', b: 1, c: C.blue, size: 14, ans: true }) + t(241, 252, '저압가스', { a: 'm', b: 1, c: C.blue, size: 14, ans: true });
+      s += t(342, 150, '저압 혼합물', { a: 'e', b: 1, c: C.blue, size: 14, ans: true }) + t(241, 252, '저압가스', { a: 'm', b: 1, c: C.blue, size: 14, ans: true });
       s += arrow(70, 66, 20, 66, { c: C.red, w: 2.4 }) + t(40, 96, '열 방출', { a: 'm', size: 13, c: C.red, b: 1 });
       s += arrow(462, 234, 414, 234, { c: C.blue, w: 2.4 }) + t(440, 206, '열 흡수\n(냉방)', { a: 'm', size: 13, c: C.blue, b: 1 });
       s += t(241, 150, '냉매 순환', { a: 'm', size: 14, c: C.sub });
@@ -269,7 +269,7 @@ var FIGS = (function () {
     draw: function () { return termDraw(true); } },
 
   ground: {
-    cap: '접지 — 누전된 전류를 땅으로 흘려 보내 감전·화재를 막는다 (화재의 원인이 아니라 예방책)',
+    cap: '접지 — 전기 고장 때 보호 도체에 전류가 흐를 길을 마련해 감전 위험을 줄인다',
     draw: function () {
       var s = line(14, 214, 466, 214, { w: 2 });
       for (var x = 20; x < 466; x += 14) s += line(x, 214, x - 8, 224, { c: C.sub, w: 1 });

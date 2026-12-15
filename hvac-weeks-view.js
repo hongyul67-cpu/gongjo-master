@@ -15,7 +15,7 @@
   const pad = w => String(w).padStart(2, '0');
   const range = t => { const r = String(t).match(/^(\d+)(?:\s*~\s*(\d+))?주/); return r ? [+r[1], +(r[2] || r[1])] : null; };
   const el = id => document.getElementById(id);
-  const links = w => `<a href="handout/w${pad(w)}.html">${w}주 유인물</a><a href="#practice">${w}주 확인 연습</a><a href="handout/m${m}-plus.html">보충지 ${m}</a><a href="#assignment">파일 과제</a>`;
+  const links = w => `<a href="handout/class-w${pad(w)}.html" target="_blank" rel="noopener">${w}주 짝 PC 실습</a> · <a href="handout/w${pad(w)}.html">${w}주 유인물</a><a href="#practice">${w}주 확인 연습</a><a href="handout/m${m}-plus.html">보충지 ${m}</a><a href="#assignment">파일 과제</a>`;
 
   const css = document.createElement('style');
   css.textContent = '.wk-fig{margin:10px 0;overflow-x:auto}.wk-fig svg{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;background:#fff}'
@@ -83,7 +83,7 @@
     const g = document.createElement('div'); g.className = 'wk-q'; groups[w] = g;
     const h = document.createElement('h3'); h.textContent = w + '주 확인 연습'; g.append(h);
     const go = document.createElement('p'); go.className = 'note';
-    go.innerHTML = `<a href="handout/w${pad(w)}.html">${w}주 유인물</a> · <a href="handout/m${m}-plus.html">보충지 ${m}</a>`; g.append(go);
+    go.innerHTML = `<a href="handout/class-w${pad(w)}.html" target="_blank" rel="noopener">${w}주 짝 PC 실습</a> · <a href="handout/w${pad(w)}.html">${w}주 유인물</a> · <a href="handout/m${m}-plus.html">보충지 ${m}</a>`; g.append(go);
     (W.practice[w] || []).forEach((p, i) => {
       const item = document.createElement('div'); item.className = 'quick';
       const q = document.createElement('p'); const qb = document.createElement('b'); qb.textContent = (i + 1) + '. ' + p.q; q.append(qb); item.append(q);
